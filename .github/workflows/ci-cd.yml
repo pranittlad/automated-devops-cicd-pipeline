@@ -34,6 +34,7 @@ jobs:
       - name: Run Pytest
         run: PYTHONPATH=. pytest
 
+
   docker:
     name: Build and Push Docker Image
     runs-on: ubuntu-latest
@@ -46,7 +47,7 @@ jobs:
 
       - name: Verify Docker Credentials
         env:
-          DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME  }}
+          DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKER_TOKEN: ${{ secrets.CICD_AUTO }}
         run: |
           test -n "$DOCKER_USER" && echo "Username secret exists" || exit 1
